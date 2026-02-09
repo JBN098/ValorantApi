@@ -1,0 +1,77 @@
+<ion-header class="ion-padding">
+  <ion-toolbar color="primary">
+    <ion-title>Valorant</ion-title>
+    <ion-buttons slot="end">
+      <!--Aqui empezamos a trabajar el modal-->
+      <ion-avatar id="abrir-modal">
+        @if (agentListShow[11]) {
+          <ion-img [src]="agentListShow[11].displayIcon"></ion-img>
+
+          <!--MODAL, en este caso lo ponemos dentro del if porque necesitamos el personaje
+          11 que es la killjoy-->
+          <ion-modal trigger="abrir-modal" #modal>
+            <ng-template>
+              <ion-content class="ion-padding">
+                <ion-img [src]="agentListShow[11].fullPortrait"></ion-img>
+                <ion-label>
+                  <h4>{{ agentListShow[11].displayName }}</h4>
+                  <p>
+                    <ion-text color="medium">{{ agentListShow[11].description }}</ion-text>
+                  </p>
+                </ion-label>
+              </ion-content>
+              <ion-footer>
+                <ion-toolbar>
+                  <ion-buttons slot="start">
+                    <ion-button color="primary" (click)="modal.dismiss">Aceptar</ion-button>
+                  </ion-buttons>
+                  <ion-buttons slot="end">
+                    <ion-button color="danger" (click)="modal.dismiss()">Cancelar</ion-button>
+                  </ion-buttons>
+                </ion-toolbar>
+              </ion-footer>
+            </ng-template>
+          </ion-modal>
+
+        }
+      </ion-avatar>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<!--LISTADO A MOSTRAR-->
+<ion-content class="ion-padding">
+
+
+  <ion-list>
+    @for (agent of agentListShow; track agent.uuid) {
+      <!--Para el efecto de slide, hay que instanciarlo con la siguiente etiqueta-->
+      <ion-item-sliding>
+        <ion-item>
+          <ion-label>
+            <h2>{{ agent.displayName }}</h2>
+            <p class="trunk-text">{{ agent.description }}</p>
+          </ion-label>
+          <ion-avatar slot="end">
+            <ion-img [src]="agent.displayIcon"></ion-img>
+          </ion-avatar>
+        </ion-item>
+      <ion-item-options side="start">
+        <ion-item-option color="danger" (click)="selectItem('danger',agent)">
+          <ion-icon name="home" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+      <ion-item-options side="end">
+        <ion-item-option color="success" (click)="selectItem('success',agent)">
+          <ion-icon name="planet" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+      </ion-item-sliding>
+
+    }
+  </ion-list>
+  <!--Instanciar el infinity scroll ES IMPORTANTE INSTANCIAR EL EVENTO PARA QUE CARGUE MÁS-->
+
+  <ion-infinite-scroll threshold="12%" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content loadingSpinner="bubbles"></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

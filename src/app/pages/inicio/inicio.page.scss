@@ -1,0 +1,11 @@
+ion-header{
+  background: var(--ion-color-primary);
+}
+
+//esta linea es la que nos permite hacer ese efecto de listado encajado y que no ocupe
+//toda la pantalla
+.trunk-text{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
